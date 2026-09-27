@@ -20,7 +20,17 @@ void CurrentModule::initialize()
     // Call super initialize
     AbstractModule::initialize();
 
+    // Set up analog pins
+    analogReadResolution(12);
+    for (uint8_t i = 0; i < MODULE_CHANNELS; i++)
+    {
+        pinMode(ioPins[i], INPUT_ANALOG);
+    }
+
+
 #if MODULE_VERSION == 10
+
+
 #endif
 
 #if MODULE_VERSION == 11

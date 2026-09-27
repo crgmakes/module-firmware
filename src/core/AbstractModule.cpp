@@ -73,7 +73,7 @@ void AbstractModule::initialize()
     Wire.setSCL(MODULE_I2C_SCL);
     Wire.setSDA(MODULE_I2C_SDA);
     Wire.setClock(100000UL);
-    Wire.begin(i2cAddr);
+    Wire.begin(i2cAddr, false, false);
 
     // Re-enable interrupts
     interrupts();
@@ -94,15 +94,15 @@ void AbstractModule::initialize()
 
 void AbstractModule::begin()
 {
-    Wire.onReceive([](int howMany)
+    Wire.onReceive(static_cast<void(*)(int)>([](int howMany)
                    {
                        module->receiveEvent(howMany); // receive events
-                   });
+                   }));
 
-    Wire.onRequest([]()
+    Wire.onRequest(static_cast<void(*)()>([]()
                    {
                        module->requestEvent(); // request events
-                   });
+                   }));
 }
 
 /**
