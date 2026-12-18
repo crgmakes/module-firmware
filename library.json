@@ -1,0 +1,7 @@
+{
+  "name": "module-firmware",
+  "version": "1.0.0",
+  "build": {
+    "extraScript": "scripts/filter_arch.py"
+  }
+}
